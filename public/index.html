@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Track Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400..800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --surface: #111827;
+            --surface2: #1a2235;
+            --border: #1e2d45;
+            --accent: #f59e0b;
+            --accent2: #3b82f6;
+            --green: #10b981;
+            --red: #ef4444;
+            --text: #f1f5f9;
+            --muted: #64748b;
+            --font-headings: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-headings);
+            font-weight: 700;
+        }
+
+        a {
+            color: var(--accent2);
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        a:hover {
+            color: #60a5fa;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-family: var(--font-body);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent2), #2563eb);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #d97706);
+            color: #fff;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface2);
+            border-color: var(--muted);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger:hover {
+            background: var(--red);
+            color: white;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-body);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent2);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        select.input-field {
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2364748b" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 10px;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: var(--font-headings);
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--accent2), var(--accent));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            color: var(--text);
+            border-bottom-color: var(--accent2);
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--surface2);
+            padding: 0.5rem 1rem 0.5rem 0.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .hero-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: linear-gradient(145deg, var(--surface2), var(--surface));
+            border-left: 4px solid var(--accent2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .train-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .train-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .train-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-on-time {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--green);
+        }
+
+        .status-delayed {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--red);
+        }
+
+        .status-confirmed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--green);
+        }
+
+        .status-waitlisted {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        .status-cancelled {
+            background: rgba(100, 116, 139, 0.1);
+            color: var(--muted);
+        }
+
+        .train-route {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .station {
+            text-align: center;
+            flex: 1;
+        }
+
+        .time {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: var(--font-headings);
+        }
+
+        .st-name {
+            color: var(--muted);
+            font-size: 0.875rem;
+            display: block;
+        }
+
+        .duration-line {
+            flex: 2;
+            margin: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .line {
+            width: 100%;
+            height: 2px;
+            background: var(--border);
+            position: absolute;
+            top: 50%;
+            z-index: 1;
+            border-radius: 2px;
+        }
+
+        .line::after {
+            content: '►';
+            position: absolute;
+            right: -2px;
+            top: -5.5px;
+            color: var(--border);
+            font-size: 12px;
+        }
+
+        .duration-text {
+            background: var(--surface);
+            padding: 0 0.5rem;
+            z-index: 2;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 0.25rem;
+            font-weight: bold;
+        }
+
+        .run-days {
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .train-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .class-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .class-tag {
+            font-size: 0.7rem;
+            background: var(--surface2);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--muted);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: var(--surface2);
+            padding: 1rem;
+            font-size: 0.875rem;
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: 0.3s;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--surface);
+            z-index: 2;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--text);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: radial-gradient(circle at center, var(--surface) 0%, var(--bg) 100%);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            background: var(--surface2);
+            border-radius: 8px;
+            padding: 0.25rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: 0.2s;
+        }
+
+        .auth-tab.active {
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .otp-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .otp-input {
+            width: 3rem;
+            height: 3.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .otp-input:focus {
+            border-color: var(--accent2);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--surface2);
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: var(--accent2);
+            box-shadow: 0 0 10px var(--accent2);
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .toast {
+            background: var(--surface);
+            color: var(--text);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s ease forwards;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toast.success {
+            border-left-color: var(--green);
+        }
+
+        .toast.error {
+            border-left-color: var(--red);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .profile-sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            border: 4px solid var(--surface2);
+        }
+
+        .verified-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--green);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .step-circles {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .step-circles::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--surface2);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            transition: 0.3s;
+        }
+
+        .step-circle.active {
+            background: var(--accent2);
+            border-color: var(--accent2);
+            color: white;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .class-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .class-card:hover {
+            border-color: var(--muted);
+        }
+
+        .class-card.selected {
+            border-color: var(--accent2);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        #admin-badge {
+            font-size: 0.6rem;
+            background: var(--red);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 768px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                overflow-x: auto;
+                width: 100%;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="toast-container"></div>
+    <div id="app">
+        <!-- AUTH VIEW -->
+        <div id="view-auth" class="auth-wrapper">
+            <div class="auth-card">
+                <div class="auth-tabs" id="auth-tabs">
+                    <div class="auth-tab active" onclick="switchRole('Passenger')" id="tab-passenger">Passenger</div>
+                    <div class="auth-tab" onclick="switchRole('Admin')" id="tab-admin">Admin</div>
+                </div>
+
+                <!-- Login -->
+                <div id="form-login">
+                    <h2 style="margin-bottom:1.5rem" id="login-title">Sign In</h2>
+                    <div class="input-group">
+                        <label class="input-label">Email</label>
+                        <input type="email" id="login-email" class="input-field" placeholder="Enter email">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Password</label>
+                        <input type="password" id="login-password" class="input-field" placeholder="Enter password">
+                        <button type="button" onclick="togglePassword('login-password')"
+                            style="position:absolute; right:10px; top:35px; background:none; border:none; color:var(--muted); cursor:pointer;">👁️</button>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:1.5rem; font-size:0.875rem;">
+                        <a onclick="showAuthSlide('forgot')">Forgot Password?</a>
+                        <a onclick="showAuthSlide('register')" id="link-create-account">Create account</a>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%" onclick="handleLogin()">Sign In</button>
+                </div>
+
+                <!-- Register -->
+                <div id="form-register" class="hidden">
+                    <h2 style="margin-bottom:1.5rem">Register</h2>
+                    <div class="progress-dots" id="reg-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <!-- Step 1 -->
+                    <div id="reg-step-1">
+                        <div class="grid grid-2" style="gap:1rem; margin-bottom:1rem">
+                            <div class="input-group" style="margin:0"><input type="text" id="reg-fname"
+                                    class="input-field" placeholder="First Name"></div>
+                            <div class="input-group" style="margin:0"><input type="text" id="reg-lname"
+                                    class="input-field" placeholder="Last Name"></div>
+                        </div>
+                        <div class="input-group"><input type="date" id="reg-dob" class="input-field"></div>
+                        <div class="input-group">
+                            <select id="reg-gender" class="input-field">
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group"><input type="tel" id="reg-phone" class="input-field" value="+91 "
+                                placeholder="+91 Mobile Number"></div>
+                        <button class="btn btn-primary" style="width:100%" onclick="nextRegStep(2)">Next Step</button>
+                    </div>
+                    <!-- Step 2 -->
+                    <div id="reg-step-2" class="hidden">
+                        <div class="input-group"><input type="email" id="reg-email" class="input-field"
+                                placeholder="Email Address"></div>
+                        <div class="input-group">
+                            <input type="password" id="reg-pwd" class="input-field" placeholder="Password"
+                                onkeyup="checkPasswordStrength()">
+                            <div id="pwd-strength"
+                                style="font-size:0.75rem; color:var(--muted); margin-top:0.25rem; text-align:right">
+                                Strength: <span id="pwd-text">Weak</span></div>
+                        </div>
+                        <div class="input-group"><input type="password" id="reg-pwd-confirm" class="input-field"
+                                placeholder="Confirm Password"></div>
+                        <div class="input-group">
+                            <select id="reg-id-type" class="input-field">
+                                <option value="">ID Proof Type</option>
+                                <option>Aadhaar</option>
+                                <option>PAN</option>
+                            </select>
+                        </div>
+                        <div class="input-group"><input type="text" id="reg-id-num" class="input-field"
+                                placeholder="ID Number"></div>
+                        <div style="display:flex; gap:1rem">
+                            <button class="btn btn-outline" style="flex:1" onclick="nextRegStep(1)">Back</button>
+                            <button class="btn btn-primary" style="flex:1" onclick="nextRegStep(3)">Send OTP</button>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div id="reg-step-3" class="hidden">
+                        <p style="text-align:center; color:var(--muted); margin-bottom:1rem">We've sent a 6-digit OTP to
+                            your email.</p>
+                        <div class="otp-group">
+                            <input type="text" maxlength="1" class="otp-input" onkeyup="focusNextOtp(this, 'otp2')"
+                                id="otp1">
+                            <input type="text" maxlength="1" class="otp-input" onkeyup="focusNextOtp(this, 'otp3')"
+                                id="otp2">
+                            <input type="text" maxlength="1" class="otp-input" onkeyup="focusNextOtp(this, 'otp4')"
+                                id="otp3">
+                            <input type="text" maxlength="1" class="otp-input" onkeyup="focusNextOtp(this, 'otp5')"
+                                id="otp4">
+                            <input type="text" maxlength="1" class="otp-input" onkeyup="focusNextOtp(this, 'otp6')"
+                                id="otp5">
+                            <input type="text" maxlength="1" class="otp-input" onkeyup="focusNextOtp(this, null)"
+                                id="otp6">
+                        </div>
+                        <p style="text-align:center; margin-bottom:1.5rem">Resend OTP in <span id="otp-timer">30</span>s
+                        </p>
+                        <div style="font-size:0.8rem; text-align:center; color:var(--muted); margin-bottom:1rem;">Hint:
+                            OTP is 123456</div>
+                        <button class="btn btn-primary" style="width:100%" onclick="verifyOtpAndRegister()"
+                            id="btn-register">Verify & Create Account</button>
+                    </div>
+                    <div style="text-align:center; margin-top:1.5rem; font-size:0.875rem;">
+                        <a onclick="showAuthSlide('login')">Back to Sign In</a>
+                    </div>
+                </div>
+
+                <!-- Forgot -->
+                <div id="form-forgot" class="hidden">
+                    <h2 style="margin-bottom:1.5rem">Reset Password</h2>
+                    <p style="color:var(--muted); margin-bottom:1.5rem">Enter your email and we'll send a reset link.
+                    </p>
+                    <div class="input-group">
+                        <input type="email" id="forgot-email" class="input-field" placeholder="Email Address">
+                    </div>
+                    <button class="btn btn-primary" style="width:100%" onclick="handleForgotPassword()">Send Reset
+                        Link</button>
+                    <div style="text-align:center; margin-top:1.5rem; font-size:0.875rem;">
+                        <a onclick="showAuthSlide('login')">Back to Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PASSENGER VIEW -->
+        <div id="view-passenger" class="hidden">
+            <nav class="navbar">
+                <div class="nav-brand">RailTrack</div>
+                <div class="nav-links">
+                    <a class="nav-link active" onclick="loadUserView('search')" id="nav-search">Search Trains</a>
+                    <a class="nav-link" onclick="loadUserView('tickets')" id="nav-tickets">My Tickets</a>
+                    <a class="nav-link" onclick="loadUserView('profile')" id="nav-profile">Profile</a>
+                </div>
+                <div class="user-pill" onclick="logout()" title="Logout">
+                    <div class="avatar" id="nav-user-avatar">U</div>
+                    <span id="nav-user-name" style="font-weight:600; font-size:0.9rem">User</span>
+                </div>
+            </nav>
+            <div class="container" id="passenger-content"></div>
+        </div>
+
+        <!-- ADMIN VIEW -->
+        <div id="view-admin" class="hidden">
+            <nav class="navbar">
+                <div class="nav-brand">RailTrack <span id="admin-badge">ADMIN</span></div>
+                <div class="nav-links">
+                    <a class="nav-link active" onclick="loadAdminView('dashboard')" id="nav-dash">Dashboard</a>
+                    <a class="nav-link" onclick="loadAdminView('trains')" id="nav-manage-trains">Trains</a>
+                    <a class="nav-link" onclick="loadAdminView('bookings')" id="nav-manage-bookings">Bookings</a>
+                    <a class="nav-link" onclick="loadAdminView('users')" id="nav-manage-users">Users</a>
+                </div>
+                <button class="btn btn-outline" style="padding:0.4rem 1rem" onclick="logout()">Logout</button>
+            </nav>
+            <div class="container" id="admin-content"></div>
+        </div>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modals-container"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let currentUser = null, currentRole = 'Passenger', regStep = 1, bookData = {}, otpInterval;
+
+        // UI Helpers
+        const showToast = (msg, type = 'success') => {
+            const c = document.getElementById('toast-container');
+            c.innerHTML += `<div class="toast ${type}"><span>${type === 'success' ? '✅' : '❌'}</span> ${msg}</div>`;
+            setTimeout(() => c.lastElementChild?.remove(), 3000);
+        };
+
+        const apiCall = async (endpoint, method = 'GET', body = null) => {
+            try {
+                const opts = { method, headers: { 'Content-Type': 'application/json' } };
+                if (body) opts.body = JSON.stringify(body);
+                const res = await fetch(`${API_BASE}${endpoint}`, opts);
+                if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'API Error');
+                return await res.json();
+            } catch (e) { showToast(e.message, 'error'); return null; }
+        };
+
+        const showView = id => {
+            ['view-auth', 'view-passenger', 'view-admin'].forEach(v => document.getElementById(v).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        };
+
+        const showAuthSlide = id => {
+            ['login', 'register', 'forgot'].forEach(v => document.getElementById(`form-${v}`).classList.add('hidden'));
+            document.getElementById(`form-${id}`).classList.remove('hidden');
+            if (id === 'register') { regStep = 1; updateRegStepUI(); }
+        };
+
+        const switchRole = role => {
+            currentRole = role;
+            document.getElementById('tab-passenger').classList.toggle('active', role === 'Passenger');
+            document.getElementById('tab-admin').classList.toggle('active', role === 'Admin');
+            document.getElementById('link-create-account').style.display = role === 'Admin' ? 'none' : 'block';
+        };
+
+        const togglePassword = id => { const e = document.getElementById(id); e.type = e.type === 'password' ? 'text' : 'password'; };
+
+        // Registration Flow
+        const nextRegStep = step => {
+            [1, 2, 3].forEach(i => document.getElementById(`reg-step-${i}`).classList.add('hidden'));
+            document.getElementById(`reg-step-${step}`).classList.remove('hidden');
+            regStep = step; updateRegStepUI();
+            if (step === 3) startOtpTimer();
+        };
+        const updateRegStepUI = () => Array.from(document.getElementById('reg-dots').children).forEach((d, i) => d.classList.toggle('active', i < regStep));
+        const focusNextOtp = (curr, nextId) => { if (curr.value && nextId) document.getElementById(nextId).focus(); };
+        const startOtpTimer = () => {
+            let t = 30; clearInterval(otpInterval);
+            document.getElementById('otp-timer').innerText = t;
+            otpInterval = setInterval(() => {
+                document.getElementById('otp-timer').innerText = --t;
+                if (t <= 0) clearInterval(otpInterval);
+            }, 1000);
+        };
+        const checkPasswordStrength = () => {
+            const l = document.getElementById('reg-pwd').value.length;
+            document.getElementById('pwd-text').innerText = l < 4 ? 'Weak' : l < 7 ? 'Fair' : 'Strong';
+        };
+
+        // Auth Actions
+        const handleLogin = async () => {
+            const email = document.getElementById('login-email').value, password = document.getElementById('login-password').value;
+            if (!email || !password) return showToast('Fill all fields', 'error');
+            const res = await apiCall('/auth/login', 'POST', { email, password });
+            if (res?.success) {
+                if (res.user.role !== currentRole) return showToast(`This is a ${res.user.role} account!`, 'error');
+                currentUser = res.user; showToast('Login Successful');
+                showView(currentRole === 'Passenger' ? 'view-passenger' : 'view-admin');
+                if (currentRole === 'Passenger') {
+                    document.getElementById('nav-user-name').innerText = currentUser.firstName;
+                    document.getElementById('nav-user-avatar').innerText = currentUser.firstName[0].toUpperCase();
+                    loadUserView('search');
+                } else loadAdminView('dashboard');
+            }
+        };
+
+        const verifyOtpAndRegister = async () => {
+            let otp = ''; for (let i = 1; i <= 6; i++) otp += document.getElementById(`otp${i}`).value;
+            if (otp !== '123456') return showToast('Invalid OTP! Hint: 123456', 'error');
+            const load = ['fname', 'lname', 'email', 'pwd', 'phone'].reduce((a, c) => ({ ...a, [c]: document.getElementById(`reg-${c}`).value }), {});
+            const payload = { firstName: load.fname, lastName: load.lname, email: load.email, password: load.pwd, phone: load.phone, role: 'Passenger' };
+            const res = await apiCall('/auth/register', 'POST', payload);
+            if (res?.success) {
+                showToast('Account Created!');
+                document.getElementById('form-register').innerHTML = `<div style="text-align:center;padding:3rem 0"><h2 style="color:var(--green)">Account Created!</h2><button class="btn btn-primary" onclick="showAuthSlide('login')">Go to Sign In</button></div>`;
+            }
+        };
+
+        const handleForgotPassword = () => { showToast('Reset link sent', 'success'); showAuthSlide('login'); };
+        const logout = () => { currentUser = null; showView('view-auth'); showToast('Logged out'); };
+
+        // Modals
+        const showModal = html => {
+            document.getElementById('modals-container').innerHTML = `<div class="modal-overlay active" id="c-modal" onclick="closeModal()"><div class="modal" onclick="event.stopPropagation()">${html}</div></div>`;
+        };
+        const closeModal = () => { const m = document.getElementById('c-modal'); if (m) { m.classList.remove('active'); setTimeout(() => m.remove(), 300); } };
+
+        const updateNav = (prefix, id) => document.querySelectorAll(`#view-${prefix} .nav-link`).forEach(e => e.classList.toggle('active', e.id === id));
+
+        // Passenger App
+        const loadUserView = async view => {
+            const content = document.getElementById('passenger-content');
+            if (view === 'search') {
+                updateNav('passenger', 'nav-search');
+                content.innerHTML = '<p>Loading...</p>';
+                const trns = await apiCall('/trains');
+                const froms = [...new Set(trns.map(t => t.from))].map(x => `<option value="${x}">${x}</option>`).join('');
+                const tos = [...new Set(trns.map(t => t.to))].map(x => `<option value="${x}">${x}</option>`).join('');
+                content.innerHTML = `
+            <div class="hero-card"><h2>Where are you travelling today?</h2>
+            <div class="grid grid-4" style="align-items:end">
+                <div class="input-group"><label class="input-label">From</label><select class="input-field" id="s-from"><option value="">Any</option>${froms}</select></div>
+                <div class="input-group"><label class="input-label">To</label><select class="input-field" id="s-to"><option value="">Any</option>${tos}</select></div>
+                <div class="input-group"><label class="input-label">Date</label><input type="date" class="input-field" id="s-date"></div>
+                <button class="btn btn-primary" onclick="executeSearch()" style="height:3rem">Search</button>
+            </div></div><div id="search-results" class="grid grid-2"></div>`;
+                executeSearch(trns);
+            } else if (view === 'tickets') {
+                updateNav('passenger', 'nav-tickets');
+                content.innerHTML = `<h2>My Tickets</h2><div id="tkts" class="grid grid-2" style="margin-top:1.5rem">Loading...</div>`;
+                const b = await apiCall(`/bookings/user/${currentUser._id}`);
+                if (b) document.getElementById('tkts').innerHTML = b.length ? b.map(t => `
+            <div class="card"><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border);margin-bottom:1rem;padding-bottom:1rem"><strong>${t.pnr}</strong><span class="status-badge status-${t.status.toLowerCase()}">${t.status}</span></div>
+            <div style="margin-bottom:1rem"><p style="font-weight:600">${t.route}</p><p class="muted" style="font-size:0.875rem">${t.train?.name} | ${t.date}</p></div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:1rem"><span class="class-tag">${t.travelClass} | ${t.passengers} pax</span><strong style="color:var(--accent)">₹${t.fare}</strong></div>
+            ${t.status === 'Confirmed' ? `<button class="btn btn-danger" style="width:100%;margin-top:1rem;padding:0.5rem" onclick="cancelTicket('${t._id}')">Cancel Ticket</button>` : ''}</div>`).join('') : '<p>No tickets.</p>';
+            } else if (view === 'profile') {
+                updateNav('passenger', 'nav-profile');
+                content.innerHTML = `<div class="profile-layout"><div class="profile-sidebar card"><div class="profile-avatar">${currentUser.firstName[0]}</div><h3>${currentUser.firstName} ${currentUser.lastName}</h3><div class="verified-badge">✓ Verified Passenger</div><div style="width:100%;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);text-align:left"><p>Journeys: <strong>5</strong></p><p>Points: <strong style="color:var(--accent)">1250</strong></p></div></div>
+        <div class="card"><h3>Edit Profile</h3><div class="grid grid-2" style="margin-top:1rem"><div class="input-group"><input class="input-field" value="${currentUser.firstName}"></div><div class="input-group"><input class="input-field" value="${currentUser.lastName}"></div><div class="input-group"><input class="input-field" value="${currentUser.email}" readonly></div><div class="input-group"><input class="input-field" value="${currentUser.phone}"></div></div><button class="btn btn-primary" onclick="showToast('Profile Saved')">Save</button></div></div>`;
+            }
+        };
+
+        const executeSearch = async (preloaded = null) => {
+            const f = document.getElementById('s-from')?.value.toLowerCase(), t = document.getElementById('s-to')?.value.toLowerCase();
+            const resEl = document.getElementById('search-results'); resEl.innerHTML = '<p>Loading...</p>';
+            let trns = Array.isArray(preloaded) ? preloaded : await apiCall('/trains');
+            if (!trns) return;
+            if (f) trns = trns.filter(x => x.from.toLowerCase().includes(f));
+            if (t) trns = trns.filter(x => x.to.toLowerCase().includes(t));
+            resEl.innerHTML = trns.length ? trns.map(x => `
+        <div class="train-card"><div class="train-header"><div><h3>${x.name} <span class="muted" style="font-size:0.875rem">(${x.trainNo})</span></h3><div class="class-tags">${x.classes.map(c => `<span class="class-tag">${c}</span>`).join('')}</div></div><span class="status-badge status-on-time">On Time</span></div>
+        <div class="train-route"><div class="station"><span class="time">${x.departure}</span><span class="st-name">${x.from}</span></div><div class="duration-line"><span class="duration-text">${x.duration}</span><div class="line"></div></div><div class="station"><span class="time">${x.arrival}</span><span class="st-name">${x.to}</span></div></div>
+        <div class="run-days">Runs: ${x.runDays.join(' ')}</div><div class="train-footer"><strong>₹${x.baseFare}</strong><button class="btn btn-accent" onclick="startBooking('${x._id}','${x.name}',${x.baseFare},'${x.from} → ${x.to}','${x.classes.join(',')}')">Book Now</button></div></div>`).join('') : '<p>No trains.</p>';
+        };
+
+        const cancelTicket = async id => {
+            if (!confirm('Cancel this ticket?')) return;
+            await apiCall(`/bookings/${id}/cancel`, 'PUT'); showToast('Cancelled', 'success'); loadUserView('tickets');
+        };
+
+        const startBooking = (id, n, fare, r, cl) => {
+            const d = document.getElementById('s-date')?.value || new Date().toISOString().split('T')[0];
+            bookData = { id, n, baseFare: fare, r, d, classes: cl.split(','), selectedClass: null, pax: 1 };
+            showModal(`<div class="modal-header"><h3 id="bm-title">Book - Step 1</h3><button class="close-btn" onclick="closeModal()">×</button></div><div class="modal-body" style="padding-top:0"><div class="step-circles" style="margin-top:1.5rem"><div class="step-circle active" id="sc-1">1</div><div class="step-circle" id="sc-2">2</div><div class="step-circle" id="sc-3">3</div><div class="step-circle" id="sc-4">4</div></div>
+        <div id="bs-1"><div style="background:var(--surface2);padding:1rem;border-radius:8px;margin-bottom:1rem"><strong>${n}</strong> | ${r} | ${d}</div><div class="grid grid-2"><div class="input-group"><input class="input-field" value="${currentUser.firstName} ${currentUser.lastName}"></div><div class="input-group"><input type="number" class="input-field" value="25"></div><div class="input-group"><select class="input-field"><option>Male</option></select></div><div class="input-group"><input class="input-field" value="ID-1234"></div></div><button class="btn btn-primary" style="width:100%" onclick="bookStep(2)">Select Class →</button></div>
+        <div id="bs-2" class="hidden"><div class="grid grid-2" id="cl-opts">${bookData.classes.map((c, i) => `<div class="class-card ${i === 0 ? 'selected' : ''}" onclick="selectClass(this,'${c}')"><strong>${c}</strong><div style="margin-top:0.5rem;display:flex;justify-content:space-between"><span class="status-badge status-confirmed">Avail: ${Math.floor(Math.random() * 20) + 10}</span><strong style="color:var(--accent)">₹${Math.floor(fare * (1 + i * 0.5))}</strong></div></div>`).join('')}</div><div style="display:flex;gap:1rem;margin-top:1.5rem"><button class="btn btn-outline" style="flex:1" onclick="bookStep(1)">Back</button><button class="btn btn-primary" style="flex:1" onclick="bookStep(3)">Pay →</button></div></div>
+        <div id="bs-3" class="hidden"><div class="table-container" style="margin-bottom:1rem"><table><tr><td>Base Fare</td><td right id="bf-amt">₹0</td></tr><tr><td>GST (5%)</td><td right id="gst-amt">₹0</td></tr><tr><td>Fee</td><td right>₹30</td></tr><tr><td><strong>Total</strong></td><td right><strong style="color:var(--accent)" id="tot-amt">₹0</strong></td></tr></table></div><div class="input-group"><input class="input-field" placeholder="Card Number"></div><div style="display:flex;gap:1rem"><input class="input-field" placeholder="MM/YY"><input type="password" class="input-field" placeholder="CVV"></div><div style="display:flex;gap:1rem;margin-top:1rem"><button class="btn btn-outline" style="flex:1" onclick="bookStep(2)">Back</button><button class="btn btn-accent" style="flex:1" onclick="submitBooking()">Pay & Book</button></div></div>
+        <div id="bs-4" class="hidden" style="text-align:center;padding:2rem 0"><h1>🎉</h1><h2 style="color:var(--green)">Booking Confirmed!</h2><p>PNR: <strong id="f-pnr">--</strong></p><button class="btn btn-primary" style="margin-top:2rem" onclick="closeModal();loadUserView('tickets')">View Tickets</button></div></div>`);
+            bookData.selectedClass = bookData.classes[0]; bookData.finalFare = fare;
+        };
+        const selectClass = (el, c) => { document.querySelectorAll('.class-card').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); bookData.selectedClass = c; bookData.finalFare = Math.floor(bookData.baseFare * (1 + bookData.classes.indexOf(c) * 0.5)); };
+        const bookStep = s => {
+            [1, 2, 3, 4].forEach(i => { document.getElementById(`bs-${i}`).classList.add('hidden'); const sc = document.getElementById(`sc-${i}`); if (sc) { sc.innerHTML = i < s ? '✓' : i; sc.classList.toggle('active', i <= s); } });
+            document.getElementById(`bs-${s}`).classList.remove('hidden'); document.getElementById('bm-title').innerText = s === 4 ? 'Success' : `Book - Step ${s}`;
+            if (s === 3) { const g = Math.floor(bookData.finalFare * .05), t = bookData.finalFare + g + 30; document.getElementById('bf-amt').innerText = `₹${bookData.finalFare}`; document.getElementById('gst-amt').innerText = `₹${g}`; document.getElementById('tot-amt').innerText = `₹${t}`; bookData.tot = t; }
+        };
+        const submitBooking = async () => {
+            const res = await apiCall('/bookings', 'POST', { user: currentUser._id, train: bookData.id, route: bookData.r, date: bookData.d, travelClass: bookData.selectedClass, passengers: bookData.pax, fare: bookData.tot });
+            if (res) { bookStep(4); document.getElementById('f-pnr').innerText = res.pnr; }
+        };
+
+        // Admin App
+        const loadAdminView = async v => {
+            const c = document.getElementById('admin-content');
+            if (v === 'dashboard') {
+                updateNav('admin', 'nav-dash'); c.innerHTML = 'Loading...';
+                const [tr, us, bk] = await Promise.all([apiCall('/trains'), apiCall('/users'), apiCall('/bookings')]);
+                if (!tr) return;
+                const rev = bk.filter(x => x.status === 'Confirmed').reduce((s, x) => s + x.fare, 0);
+                c.innerHTML = `<h2>Dashboard</h2><div class="grid grid-4" style="margin:1.5rem 0"><div class="card" style="border-left:4px solid var(--accent2)"><div class="muted">Bookings</div><h2>${bk.length}</h2></div><div class="card" style="border-left:4px solid var(--green)"><div class="muted">Trains</div><h2>${tr.length}</h2></div><div class="card" style="border-left:4px solid var(--accent)"><div class="muted">Users</div><h2>${us.length}</h2></div><div class="card" style="border-left:4px solid #8b5cf6"><div class="muted">Revenue</div><h2>₹${rev}</h2></div></div>
+        <h3>Recent Bookings</h3><div class="table-container" style="margin-top:1rem"><table><tr><th>PNR</th><th>Route</th><th>Class</th><th>Fare</th><th>Status</th></tr>${bk.slice(0, 5).map(x => `<tr><td>${x.pnr}</td><td>${x.route}</td><td>${x.travelClass}</td><td>₹${x.fare}</td><td><span class="status-badge status-${x.status.toLowerCase()}">${x.status}</span></td></tr>`).join('')}</table></div>`;
+            } else if (v === 'trains') {
+                updateNav('admin', 'nav-manage-trains'); c.innerHTML = 'Loading...'; const tr = await apiCall('/trains');
+                window.currentTrains = tr;
+                c.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:1.5rem"><h2>Trains</h2><button class="btn btn-primary" onclick="showTrainModal()">+ Add Train</button></div><div class="table-container"><table><tr><th>No</th><th>Name</th><th>Route</th><th>Dep</th><th>Status</th><th>Actions</th></tr>${tr.map(x => `<tr><td>${x.trainNo}</td><td>${x.name}</td><td>${x.from} → ${x.to}</td><td>${x.departure}</td><td><span class="status-badge status-confirmed">Active</span></td><td><button class="btn btn-outline" style="padding:0.2rem 0.5rem;font-size:0.75rem" onclick="editTrain('${x._id}')">Edit</button> <button class="btn btn-danger" style="padding:0.2rem 0.5rem;font-size:0.75rem;border:none" onclick="deleteTrain('${x._id}')">Del</button></td></tr>`).join('')}</table></div>`;
+            } else if (v === 'bookings') {
+                updateNav('admin', 'nav-manage-bookings'); c.innerHTML = 'Loading...'; const bk = await apiCall('/bookings');
+                c.innerHTML = `<h2>Bookings</h2><div class="table-container" style="margin-top:1.5rem"><table><tr><th>PNR</th><th>Email</th><th>Route</th><th>Status</th></tr>${bk.map(x => `<tr><td>${x.pnr}</td><td>${x.user?.email}</td><td>${x.route}</td><td><span class="status-badge status-${x.status.toLowerCase()}">${x.status}</span></td></tr>`).join('')}</table></div>`;
+            } else if (v === 'users') {
+                updateNav('admin', 'nav-manage-users'); c.innerHTML = 'Loading...'; const us = await apiCall('/users');
+                c.innerHTML = `<h2>Users</h2><div class="table-container" style="margin-top:1.5rem"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr>${us.map(x => `<tr><td>${x.firstName}</td><td>${x.email}</td><td>${x.role}</td><td><span class="status-badge status-${x.status === 'Active' ? 'confirmed' : 'delayed'}">${x.status}</span></td><td><button class="btn btn-outline" onclick="toggleUserStore('${x._id}','${x.status}')">${x.status === 'Active' ? 'Block' : 'Unblock'}</button></td></tr>`).join('')}</table></div>`;
+            }
+        };
+
+        const toggleUserStore = async (id, st) => { if (confirm(`Confirm ${st === 'Active' ? 'block' : 'unblock'}?`)) { await apiCall(`/users/${id}/block`, 'PUT'); loadAdminView('users'); showToast('Updated'); } };
+        let editTrainId = null;
+        const showTrainModal = (id = null) => {
+            editTrainId = id; let t = { trainNo: '', name: '', from: '', to: '', departure: '', arrival: '', duration: '', baseFare: '' };
+            if (id && window.currentTrains) t = window.currentTrains.find(x => x._id === id) || t;
+            showModal(`<div class="modal-header"><h3>${id ? 'Edit' : 'Add'} Train</h3><button class="btn btn-outline" style="border:none" onclick="closeModal()">X</button></div><div class="modal-body"><div class="grid grid-2"><div class="input-group"><input class="input-field" id="at-no" placeholder="Train No" value="${t.trainNo}"></div><div class="input-group"><input class="input-field" id="at-name" placeholder="Name" value="${t.name}"></div><div class="input-group"><input class="input-field" id="at-from" placeholder="From" value="${t.from}"></div><div class="input-group"><input class="input-field" id="at-to" placeholder="To" value="${t.to}"></div><div class="input-group"><input type="time" class="input-field" id="at-dep" value="${t.departure}"></div><div class="input-group"><input type="time" class="input-field" id="at-arr" value="${t.arrival}"></div><div class="input-group"><input class="input-field" id="at-dur" placeholder="Duration" value="${t.duration}"></div><div class="input-group"><input type="number" class="input-field" id="at-fare" placeholder="Base Fare" value="${t.baseFare}"></div></div><button class="btn btn-primary" style="width:100%;margin-top:1rem" onclick="submitTrain()">${id ? 'Update' : 'Save'} Train</button></div>`);
+        };
+        const submitTrain = async () => {
+            const p = { trainNo: document.getElementById('at-no').value, name: document.getElementById('at-name').value, from: document.getElementById('at-from').value, to: document.getElementById('at-to').value, departure: document.getElementById('at-dep').value, arrival: document.getElementById('at-arr').value, duration: document.getElementById('at-dur').value, baseFare: Number(document.getElementById('at-fare').value), runDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], classes: ['1A', '2A', '3A', 'SL'] };
+            if (editTrainId) await apiCall(`/trains/${editTrainId}`, 'PUT', p); else await apiCall('/trains', 'POST', p);
+            showToast(editTrainId ? 'Updated' : 'Added', 'success'); closeModal(); loadAdminView('trains');
+        };
+        const editTrain = id => showTrainModal(id);
+        const deleteTrain = async id => { if (confirm('Delete this train?')) { await apiCall(`/trains/${id}`, 'DELETE'); showToast('Deleted'); loadAdminView('trains'); } };
+    </script>
+</body>
+
+</html>
